@@ -1,0 +1,99 @@
+name: Đóng góp câu hỏi trắc nghiệm
+description: Gửi một câu hỏi trắc nghiệm cho kho câu Đấu trí của DataDude
+title: "[Trắc nghiệm] "
+labels: ["cau-hoi", "trac-nghiem", "cho-duyet"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã đóng góp. Mỗi biểu mẫu chỉ gửi **một** câu hỏi. Hãy đọc [quy tắc đóng góp](https://github.com/TungNguyen-C4U/datadude-question-bank/blob/main/CONTRIBUTING.md) trước khi gửi.
+  - type: dropdown
+    id: nhom
+    attributes:
+      label: Nhóm câu hỏi
+      options:
+        - Tư duy (logic, suy luận, đọc số liệu)
+        - SQL
+        - Xác suất thống kê
+        - Kiến thức nền tảng dữ liệu khác
+    validations:
+      required: true
+  - type: dropdown
+    id: chuyen-nganh
+    attributes:
+      label: Chuyên ngành phù hợp
+      description: Chọn một hoặc nhiều.
+      multiple: true
+      options:
+        - Tổng hợp
+        - DA (Data Analyst)
+        - DE (Data Engineer)
+        - DS (Data Scientist)
+        - BI (Business Intelligence)
+        - BA (Business Analyst)
+    validations:
+      required: true
+  - type: dropdown
+    id: do-kho
+    attributes:
+      label: Độ khó
+      options:
+        - Dễ
+        - Trung bình
+        - Khó
+    validations:
+      required: true
+  - type: dropdown
+    id: loai
+    attributes:
+      label: Loại câu
+      options:
+        - Một đáp án đúng
+        - Nhiều đáp án đúng
+        - Đúng / Sai
+    validations:
+      required: true
+  - type: textarea
+    id: de-bai
+    attributes:
+      label: Đề bài
+      description: Viết bằng tiếng Việt. Có thể dùng khối mã (```sql) cho đoạn code. Người chơi có khoảng 15 giây để đọc và trả lời.
+    validations:
+      required: true
+  - type: textarea
+    id: lua-chon
+    attributes:
+      label: Các lựa chọn
+      description: Mỗi lựa chọn một dòng, từ 2 đến 5 lựa chọn. Đánh dấu [x] trước lựa chọn đúng, [ ] trước lựa chọn sai.
+      placeholder: |
+        [ ] WHERE lọc sau khi gom nhóm
+        [x] HAVING lọc sau khi gom nhóm
+        [ ] Hai mệnh đề giống hệt nhau
+    validations:
+      required: true
+  - type: textarea
+    id: giai-thich
+    attributes:
+      label: Giải thích đáp án
+      description: Vì sao đáp án đúng là đúng, và vì sao các lựa chọn còn lại sai. Phần này hiện cho người chơi sau trận.
+    validations:
+      required: true
+  - type: input
+    id: nguon
+    attributes:
+      label: Nguồn tham khảo
+      description: Đường dẫn tài liệu bạn dựa vào, nếu có. Để trống nếu bạn tự soạn.
+  - type: input
+    id: ten-ghi-cong
+    attributes:
+      label: Tên ghi công
+      description: Tên hoặc biệt danh bạn muốn hiển thị là tác giả. Để trống thì dùng tên tài khoản GitHub.
+  - type: checkboxes
+    id: cam-ket
+    attributes:
+      label: Cam kết
+      options:
+        - label: Câu hỏi do tôi tự soạn, hoặc lấy từ nguồn có giấy phép cho phép dùng lại và tôi đã ghi nguồn.
+          required: true
+        - label: Tôi đồng ý phát hành câu hỏi này theo giấy phép CC BY-SA 4.0.
+          required: true

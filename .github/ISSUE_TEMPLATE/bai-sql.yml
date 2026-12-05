@@ -1,0 +1,89 @@
+name: Đóng góp bài SQL
+description: Gửi một bài SQL có lời giải mẫu cho kho câu Đấu trí của DataDude
+title: "[SQL] "
+labels: ["cau-hoi", "bai-sql", "cho-duyet"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã đóng góp. Mỗi biểu mẫu chỉ gửi **một** bài. Hãy đọc [quy tắc đóng góp](https://github.com/TungNguyen-C4U/datadude-question-bank/blob/main/CONTRIBUTING.md) trước khi gửi.
+  - type: dropdown
+    id: do-kho
+    attributes:
+      label: Độ khó
+      options:
+        - Dễ
+        - Trung bình
+        - Khó
+    validations:
+      required: true
+  - type: dropdown
+    id: chuyen-nganh
+    attributes:
+      label: Chuyên ngành phù hợp
+      multiple: true
+      options:
+        - Tổng hợp
+        - DA (Data Analyst)
+        - DE (Data Engineer)
+        - DS (Data Scientist)
+        - BI (Business Intelligence)
+        - BA (Business Analyst)
+    validations:
+      required: true
+  - type: textarea
+    id: de-bai
+    attributes:
+      label: Đề bài
+      description: Mô tả bối cảnh nghiệp vụ và kết quả cần trả về (các cột, thứ tự sắp xếp nếu có).
+    validations:
+      required: true
+  - type: textarea
+    id: schema
+    attributes:
+      label: Cấu trúc bảng và dữ liệu mẫu
+      description: Các lệnh CREATE TABLE và INSERT (PostgreSQL) đủ để chạy lời giải. Tối đa khoảng 50 dòng dữ liệu.
+      render: sql
+    validations:
+      required: true
+  - type: textarea
+    id: loi-giai
+    attributes:
+      label: Lời giải mẫu
+      description: Một câu truy vấn PostgreSQL chạy được trên dữ liệu ở trên.
+      render: sql
+    validations:
+      required: true
+  - type: textarea
+    id: ket-qua
+    attributes:
+      label: Kết quả mong đợi
+      description: Kết quả khi chạy lời giải mẫu trên dữ liệu ở trên, dạng bảng.
+    validations:
+      required: true
+  - type: textarea
+    id: goi-y
+    attributes:
+      label: Gợi ý
+      description: Một hoặc hai gợi ý ngắn, không lộ lời giải. Không bắt buộc.
+  - type: input
+    id: nguon-du-lieu
+    attributes:
+      label: Nguồn dữ liệu và giấy phép
+      description: Nếu dữ liệu lấy từ nơi khác (ví dụ Kaggle), ghi đường dẫn và giấy phép. Để trống nếu bạn tự tạo dữ liệu.
+  - type: input
+    id: ten-ghi-cong
+    attributes:
+      label: Tên ghi công
+      description: Tên hoặc biệt danh bạn muốn hiển thị là tác giả. Để trống thì dùng tên tài khoản GitHub.
+  - type: checkboxes
+    id: cam-ket
+    attributes:
+      label: Cam kết
+      options:
+        - label: Bài và dữ liệu do tôi tự tạo, hoặc lấy từ nguồn có giấy phép cho phép dùng lại và tôi đã ghi nguồn.
+          required: true
+        - label: Tôi đã tự chạy lời giải mẫu trên dữ liệu ở trên và kết quả khớp.
+          required: true
+        - label: Tôi đồng ý phát hành bài này theo giấy phép CC BY-SA 4.0.
+          required: true

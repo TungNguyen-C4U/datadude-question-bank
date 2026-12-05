@@ -1,0 +1,23 @@
+id: sql-having-loc-sau-gom-nhom
+kind: mcq
+group: sql
+type: single-choice
+difficulty: easy
+specialities: [general, DA, BI]
+language: vi
+author: DataDude
+license: CC-BY-SA-4.0
+prompt: |
+  Mệnh đề nào dùng để lọc các nhóm **sau khi** đã `GROUP BY`?
+options:
+  - text: WHERE
+    correct: false
+  - text: HAVING
+    correct: true
+  - text: ORDER BY
+    correct: false
+  - text: DISTINCT
+    correct: false
+explanation: |
+  `HAVING` được áp dụng sau khi gom nhóm nên dùng được với hàm tổng hợp như `COUNT(*) > 5`.
+  `WHERE` lọc từng dòng trước khi gom nhóm. `ORDER BY` chỉ sắp xếp. `DISTINCT` loại dòng trùng.

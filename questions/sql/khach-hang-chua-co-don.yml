@@ -1,0 +1,31 @@
+id: khach-hang-chua-co-don
+kind: sql
+dialect: postgresql
+difficulty: easy
+specialities: [general, DA, BA]
+language: vi
+author: DataDude
+license: CC-BY-SA-4.0
+prompt: |
+  Liệt kê tên các khách hàng chưa từng có đơn hàng nào.
+  Trả về một cột `name`, sắp xếp theo `name` tăng dần.
+setup: |
+  CREATE TABLE customers (id INT PRIMARY KEY, name TEXT NOT NULL);
+  CREATE TABLE orders (id INT PRIMARY KEY, customer_id INT, amount NUMERIC);
+  INSERT INTO customers VALUES (1, 'An'), (2, 'Binh'), (3, 'Chi'), (4, 'Dung');
+  INSERT INTO orders VALUES (10, 1, 120), (11, 1, 80), (12, 3, 50), (13, NULL, 30);
+solution: |
+  SELECT c.name
+  FROM customers c
+  LEFT JOIN orders o ON o.customer_id = c.id
+  WHERE o.id IS NULL
+  ORDER BY c.name;
+ordered: true
+expected:
+  columns: [name]
+  rows:
+    - [Binh]
+    - [Dung]
+hints:
+  - Nghĩ tới phép JOIN giữ lại cả những khách hàng không khớp dòng nào.
+  - Bảng orders có một dòng customer_id là NULL. Cách viết NOT IN sẽ trả về kết quả rỗng vì dòng đó.
